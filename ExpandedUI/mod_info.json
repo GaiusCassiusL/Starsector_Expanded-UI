@@ -1,1 +1,1 @@
-{"id":"expanded_ui","name":"Expanded UI","author":"UIExpansion","version":"1.0.0","gameVersion":"0.98.5a-RC10","description":"Raises campaign panel limits in scaled screen coordinates.","utility":true,"jars":["jars/ExpandedUI.jar"],"modPlugin":"expandedui.Plugin"}
+{"id":"expanded_ui","name":"Expanded UI","author":"UIExpansion","version":"1.0.1","gameVersion":"0.98.5a-RC10","description":"Raises campaign panel limits in scaled screen coordinates.","utility":true,"jars":["jars/ExpandedUI.jar"],"modPlugin":"expandedui.Plugin"}

@@ -11,7 +11,20 @@ if ($LASTEXITCODE) {throw "Compilation failed"}
 & "$b\jar.exe" --create --file ExpandedUI/jars/ExpandedUI.jar --date=2026-01-01T00:00:00Z -C $out expandedui
 if ($LASTEXITCODE) {throw "Packaging failed"}
 $version=(Get-Content ExpandedUI/mod_info.json -Raw | ConvertFrom-Json).version
+$metadata=Get-Content ExpandedUI/ExpandedUI.version -Raw | ConvertFrom-Json
+$v=$metadata.modVersion
+$repo="GaiusCassiusL/Starsector_Expanded-UI"
+$raw="https://raw.githubusercontent.com/$repo/main"
+if ("$($v.major).$($v.minor).$($v.patch)" -cne $version -or
+    $metadata.masterVersionFile -cne "$raw/ExpandedUI/ExpandedUI.version" -or
+    $metadata.directDownloadURL -cne "https://github.com/$repo/releases/download/v$version/ExpandedUI-$version.zip" -or
+    $metadata.changelogURL -cne "$raw/CHANGELOG.md" -or
+    (Import-Csv ExpandedUI/data/config/version/version_files.csv).'version file' -cne 'ExpandedUI.version') {
+    throw "Check the TriOS version, file registration and release URLs for $version"
+}
 $files=@(
+    'ExpandedUI/ExpandedUI.version'
+    'ExpandedUI/data/config/version/version_files.csv'
     'ExpandedUI/mod_info.json'
     'ExpandedUI/data/config/expanded_ui.json'
     'ExpandedUI/data/config/LunaSettings.csv'
