@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "vanillaFallback": false,
+  "automaticSizing": true,
+  "maximumWidthPercent": 98,
+  "maximumHeightPercent": 98,
+  "horizontalMargin": 10,
+  "verticalMargin": 10,
+  "maximumWidth": 0,
+  "maximumHeight": 0,
+  "ultrawide": true,
+  "expandCommand": true,
+  "expandBlueprintRows": true,
+  "expandIntel": true,
+  "expandCargo": true,
+  "expandMarkets": true,
+  "expandRefit": true,
+  "useLunaSettings": false,
+  "diagnostics": false
+}
