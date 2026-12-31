@@ -2,6 +2,10 @@
 
 Standalone utility mod for Starsector 0.98.5a-RC10 only. Enlarges the available area for Command, Intel, Cargo, trading dialogs that use Cargo limits, and Refit. Text, art and input remain under game control. Fleet height follows the screen and its hardcoded five-column limit remains. Character stays at its fixed dimensions.
 
+| Before · Without Expanded UI | After · With Expanded UI |
+| :---: | :---: |
+| [![Intel panel centered with wide margins](docs/images/original-intel.png)](docs/images/original-intel.png) | [![Expanded Intel map and filters spanning the screen](docs/images/expanded-intel.png)](docs/images/expanded-intel.png) |
+
 ## Install
 
 Exit the game. Extract ExpandedUI-1.0.0.zip into mods so the path ends in mods/ExpandedUI/mod_info.json. Enable Expanded UI in the launcher and restart. No libraries are required. Disable and restart to remove it. It adds no saved data. Keep a backup while testing.
