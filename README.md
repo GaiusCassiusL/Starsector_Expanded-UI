@@ -1,4 +1,4 @@
-# Expanded UI 1.0.0
+# Expanded UI 1.0.1
 
 Standalone utility mod for Starsector 0.98.5a-RC10 only. Enlarges the available area for Command, Intel, Cargo, trading dialogs that use Cargo limits, and Refit. Text, art and input remain under game control. Fleet height follows the screen and its hardcoded five-column limit remains. Character stays at its fixed dimensions.
 
@@ -8,7 +8,11 @@ Standalone utility mod for Starsector 0.98.5a-RC10 only. Enlarges the available 
 
 ## Install
 
-Exit the game. Extract ExpandedUI-1.0.0.zip into mods so the path ends in mods/ExpandedUI/mod_info.json. Enable Expanded UI in the launcher and restart. No libraries are required. Disable and restart to remove it. It adds no saved data. Keep a backup while testing.
+Exit the game. Extract ExpandedUI-1.0.1.zip into mods so the path ends in mods/ExpandedUI/mod_info.json. Enable Expanded UI in the launcher and restart. No libraries are required. Disable and restart to remove it. It adds no saved data. Keep a backup while testing.
+
+## TriOS updates
+
+If you have 1.0.0, install [the latest release ZIP](https://github.com/GaiusCassiusL/Starsector_Expanded-UI/releases/latest) once through TriOS or manually. From 1.0.1 onward, TriOS can check for new versions and download the install ZIP directly.
 
 ## Settings
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+* Added TriOS update checks and direct downloads through Version Checker metadata.
+
 ## 1.0.0
 
 * Packaged the 0.2.0 runtime with only the manifest, JAR and configuration files. No gameplay or sizing changes.
