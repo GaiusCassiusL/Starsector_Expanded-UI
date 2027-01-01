@@ -1,5 +1,9 @@
 fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
 eui_enable,Enable expansion,Boolean,true,,Requires useLunaSettings in JSON and a restart.,,,
-eui_command,Command and Intel,Boolean,true,,Restart required.,,,
-eui_cargo,Cargo and markets,Boolean,true,,Restart required.,,,
-eui_refit,Refit,Boolean,true,,Restart required.,,,
+eui_command,Command,Boolean,true,,Restart required.,,,
+eui_intel,Intel,Boolean,true,,Restart required.,,,
+eui_planets,Planets tab,Boolean,false,,Use the full Intel window for Planets. Requires Intel expansion and restart.,,,
+eui_rows,Extra Doctrine blueprint rows,Boolean,false,,Requires Command expansion. Restart required.,,,
+eui_inventory,Cargo,Boolean,false,,Fleet inventory. Restart required.,,,
+eui_markets,Planet and station markets,Boolean,false,,Trading and shared loot panels. Restart required.,,,
+eui_refitPanel,Refit,Boolean,false,,Restart required.,,,

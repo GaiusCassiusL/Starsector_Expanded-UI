@@ -10,11 +10,12 @@
   "maximumHeight": 0,
   "ultrawide": true,
   "expandCommand": true,
-  "expandBlueprintRows": true,
+  "expandBlueprintRows": false,
   "expandIntel": true,
-  "expandCargo": true,
-  "expandMarkets": true,
-  "expandRefit": true,
+  "expandPlanets": false,
+  "expandCargo": false,
+  "expandMarkets": false,
+  "expandRefit": false,
   "useLunaSettings": false,
   "diagnostics": false
 }

@@ -61,4 +61,51 @@ final class Limits {
             throw failure;
         }
     }
+
+    // Temporary tab overrides own only the fields they actually change.
+    // Nested callbacks restore the outer callback's values, then the baseline.
+    void during(float[] plan,Runnable action) {
+        float[] previous=last;
+        int written=0;
+        try {
+            for(int i=0;i<plan.length;i++) {
+                if(plan[i]!=previous[i] && (float)read[i].invokeExact()!=previous[i]) {
+                    // A different mod owns this panel. Leave the whole pair alone.
+                    written=-1;
+                    break;
+                }
+            }
+            if(written==0) {
+                for(int i=0;i<plan.length;i++) {
+                    if(plan[i]==previous[i]) continue;
+                    write[i].invokeExact(plan[i]);
+                    written|=1<<i;
+                }
+                last=plan;
+            }
+        } catch(Throwable ex) {
+            restore(previous,plan,written);
+            written=-1;
+            warn(ex);
+        }
+        try { action.run(); }
+        finally {
+            if(written>=0) restore(previous,plan,written);
+        }
+    }
+
+    private void restore(float[] previous,float[] plan,int written) {
+        last=previous;
+        for(int i=plan.length-1;i>=0;i--) {
+            if((written & (1<<i))==0) continue;
+            try {
+                if((float)read[i].invokeExact()==plan[i]) write[i].invokeExact(previous[i]);
+            } catch(Throwable error) { warn(error); }
+        }
+    }
+    private static void warn(Throwable ex) {
+        if (ex instanceof VirtualMachineError fatal) throw fatal;
+        if (ex instanceof ThreadDeath death) throw death;
+        com.fs.starfarer.api.Global.getLogger(Plugin.class).warn("Panel size override unavailable",ex);
+    }
 }

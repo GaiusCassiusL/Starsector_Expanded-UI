@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+* Expand only Intel and Command by default. Separate Cargo from trading and Command from Intel.
+* Add individual JSON and LunaLib switches for Planets and extra Doctrine rows. Center the standard Planets list inside Intel and reserve space for logistics when centering expanded Cargo.
+* Center native Colonies, Income, Doctrine and Custom Production content on wide Command screens. Balance the available space beside the logistics sidebar for expanded inventory and trading.
+* Apply the Markets setting when opening a colony from Command and center the colony controls beside the sidebar.
+* Reconnect independent screen toggles when another mod replaces a navigation listener. Preserve other mods' changes when restoring temporary panel limits.
+
 ## 1.0.1
 
 * Added TriOS update checks and direct downloads through Version Checker metadata.

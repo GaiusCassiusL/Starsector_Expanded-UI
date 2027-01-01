@@ -8,6 +8,23 @@ public class Test {
     static volatile float sink;
     public static void main(String[] args) throws Throwable {
         JSONObject j=new JSONObject(Files.readString(Path.of("ExpandedUI/data/config/expanded_ui.json")));
+        var defaults=new PanelSettings(j,1920,1080);
+        assert Arrays.equals(defaults.rest,new float[]{1862,1038,1004,850,1250,850});
+        assert !defaults.split() && defaults.centerPlanets && !j.getBoolean("expandBlueprintRows");
+        String[] names={"expandCommand","expandIntel","expandCargo","expandMarkets","expandRefit","expandPlanets"};
+        for(int mask=0;mask<64;mask++){
+            var test=new JSONObject(j.toString());
+            for(int bit=0;bit<names.length;bit++) test.put(names[bit],(mask & (1<<bit))!=0);
+            var layout=new PanelSettings(test,2560,1600);
+            assert layout.command[0]==((mask&1)!=0?2489:1600);
+            assert layout.intel[0]==((mask&2)!=0?2489:1600);
+            assert layout.cargo[2]==((mask&4)!=0?2489:1004);
+            assert layout.rest[2]==((mask&8)!=0?2489:1004);
+            assert layout.rest[4]==((mask&16)!=0?2489:1250);
+            assert layout.centerPlanets==((mask&34)==2);
+        }
+        System.out.println("Defaults and 64 panel combinations passed");
+        j.put("expandCargo",true).put("expandMarkets",true).put("expandRefit",true);
         assert BlueprintRows.count(1080,1038)==20;
         assert BlueprintRows.count(768,980)==14;
         assert BlueprintRows.count(2160,980)==14;
@@ -96,7 +113,54 @@ public class Test {
         f.setFloat(null,p[2]);
         real.apply(Limits.BASE);
         assert f.getFloat(null)==1004;
-        System.out.println("RC10 write, conflict and restore passed");
+        int[] actions={0};
+        try {
+            real.during(p,()->{
+                actions[0]++;
+                try { assert f.getFloat(null)==2489; } catch(Exception e) { throw new AssertionError(e); }
+                throw new IllegalArgumentException();
+            });
+            throw new AssertionError();
+        } catch(IllegalArgumentException expected){}
+        assert actions[0]==1 && f.getFloat(null)==1004;
+        System.out.println("RC10 write, scoped callback, conflict and restore passed");
+        var intelWidth=type.getField("MAX_INTEL_WIDTH");
+        var intelHeight=type.getField("MAX_INTEL_HEIGHT");
+        var refitWidth=type.getField("MAX_REFIT_WIDTH");
+        float[] intelOnly=Limits.BASE.clone();
+        intelOnly[0]=2489;
+        intelOnly[1]=1548;
+        // Foreign changes during the callback must survive cleanup. An unrelated
+        // conflict must not strand temporary values or block the next dispatch.
+        real.during(intelOnly,()->{
+            try {refitWidth.setFloat(null,1300);}catch(Exception e){throw new AssertionError(e);}
+        });
+        assert refitWidth.getFloat(null)==1300;
+        assert intelWidth.getFloat(null)==1600 && intelHeight.getFloat(null)==980;
+        real.during(intelOnly,()->{
+            try {
+                assert intelWidth.getFloat(null)==2489;
+                intelWidth.setFloat(null,2000);
+            }catch(Exception e){throw new AssertionError(e);}
+        });
+        assert intelWidth.getFloat(null)==2000 && intelHeight.getFloat(null)==980;
+        real.during(intelOnly,()->{
+            try {
+                actions[0]++;
+                assert intelWidth.getFloat(null)==2000 && intelHeight.getFloat(null)==980;
+            }catch(Exception e){throw new AssertionError(e);}
+        });
+        assert actions[0]==2;
+        intelWidth.setFloat(null,1600);
+        refitWidth.setFloat(null,1250);
+        real.during(intelOnly,()->{
+            real.during(Limits.BASE,()->{
+                try {assert intelWidth.getFloat(null)==1600;}catch(Exception e){throw new AssertionError(e);}
+            });
+            try {assert intelWidth.getFloat(null)==2489;}catch(Exception e){throw new AssertionError(e);}
+        });
+        assert intelWidth.getFloat(null)==1600 && intelHeight.getFloat(null)==980;
+        System.out.println("Nested callbacks and concurrent UI overrides passed");
         float[] screen={2560,1600};
         String[] version={"Starsector 0.98.5a-RC9"};
         Global.setSettings((SettingsAPI)java.lang.reflect.Proxy.newProxyInstance(
