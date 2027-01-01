@@ -6,7 +6,7 @@ $c="$Game\starsector-core"
 $cp="$c\starfarer.api.jar;$c\json.jar;$c\log4j-1.2.9.jar;$c\starfarer_obf.jar;$c\fs.common_obf.jar;$c\lwjgl.jar"
 $out="$PSScriptRoot/build/"+[guid]::NewGuid()
 New-Item -ItemType Directory -Path $out | Out-Null
-& "$b\javac.exe" --release 17 -cp $cp -d $out src/Plugin.java src/Limits.java src/BlueprintRows.java src/BlueprintTabs.java
+& "$b\javac.exe" --release 17 -cp $cp -d $out src/Plugin.java src/Limits.java src/BlueprintRows.java src/BlueprintTabs.java src/PanelButtons.java src/PanelSettings.java src/PanelPlacement.java
 if ($LASTEXITCODE) {throw "Compilation failed"}
 & "$b\jar.exe" --create --file ExpandedUI/jars/ExpandedUI.jar --date=2026-01-01T00:00:00Z -C $out expandedui
 if ($LASTEXITCODE) {throw "Packaging failed"}

@@ -9,13 +9,29 @@ public final class Plugin extends BaseModPlugin {
     private static final String ID="expanded_ui";
     private Limits limits;
     private boolean rowsEnabled;
+    private PanelSettings panels;
     private JSONObject config;
     private float width,height;
 
     @Override public void onApplicationLoad() { refresh(); }
     @Override public void onGameLoad(boolean newGame) {
         refresh();
-        if (!rowsEnabled || Global.getSector()==null) return;
+        if (panels==null || Global.getSector()==null) return;
+        if (panels.split()) {
+            try {
+                if (!Global.getSector().hasTransientScript(PanelButtons.class))
+                    Global.getSector().addTransientScript(new PanelButtons(limits,panels));
+            }
+            catch (LinkageError | RuntimeException ex) { Global.getLogger(Plugin.class).warn("Panel setup failed",ex); }
+        }
+        if (panels.centerCommand || panels.centerPlanets || panels.centerCargo) {
+            try {
+                var manager=Global.getSector().getListenerManager();
+                if (!manager.hasListenerOfClass(PanelPlacement.class))
+                    manager.addListener(new PanelPlacement(panels),true);
+            } catch (LinkageError | RuntimeException ex) { Global.getLogger(Plugin.class).warn("Panel placement unavailable",ex); }
+        }
+        if (!rowsEnabled) return;
         try {
             var manager=Global.getSector().getListenerManager();
             if (!manager.hasListenerOfClass(BlueprintTabs.class)) manager.addListener(new BlueprintTabs(),true);
@@ -34,11 +50,11 @@ public final class Plugin extends BaseModPlugin {
                         s.getScriptClassLoader().loadClass("lunalib.lunaSettings.LunaSettings"),
                         "getBoolean",MethodType.methodType(Boolean.class,String.class,String.class));
                     j=new JSONObject(j.toString());
-                    String[] flags={"enabled","expandCommand","expandCargo","expandRefit"};
+                    String[] flags={"enabled","expandCommand","expandIntel","expandPlanets","expandCargo","expandMarkets","expandRefit","expandBlueprintRows"};
                     int i=0;
-                    for (String name:new String[]{"enable","command","cargo","refit"}) {
+                    for (String name:new String[]{"enable","command","intel","planets","inventory","markets","refitPanel","rows"}) {
                         Boolean value=(Boolean)get.invokeExact(ID,"eui_"+name);
-                        if (Boolean.FALSE.equals(value)) j.put(flags[i],false);
+                        if (value!=null && (i!=0 || !value)) j.put(flags[i],value.booleanValue());
                         i++;
                     }
                 }
@@ -48,11 +64,14 @@ public final class Plugin extends BaseModPlugin {
             float w=s.getScreenWidth(),h=s.getScreenHeight();
             if (limits!=null && w==width && h==height) return;
             boolean diagnostics=config.getBoolean("diagnostics");
-            float[] plan=Limits.plan(config,w,h);
+            PanelSettings next=new PanelSettings(config,w,h);
+            float[] plan=next.rest;
             if (limits==null) limits=new Limits(Class.forName("com.fs.starfarer.ui.newui.oOOo"));
+            panels=null;
             rowsEnabled=false;
             limits.apply(plan);
-            rowsEnabled=config.optBoolean("expandBlueprintRows",true) && BlueprintRows.count(h,plan[1])>14;
+            panels=next;
+            rowsEnabled=config.optBoolean("expandBlueprintRows",false) && BlueprintRows.count(h,next.command[1])>14;
             width=w;
             height=h;
             if (diagnostics)
