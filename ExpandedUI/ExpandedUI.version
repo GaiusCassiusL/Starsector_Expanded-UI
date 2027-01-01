@@ -1,7 +1,7 @@
 {
   "modName": "Expanded UI",
-  "modVersion": { "major": 1, "minor": 0, "patch": 2 },
+  "modVersion": { "major": 1, "minor": 0, "patch": 3 },
   "masterVersionFile": "https://raw.githubusercontent.com/GaiusCassiusL/Starsector_Expanded-UI/main/ExpandedUI/ExpandedUI.version",
-  "directDownloadURL": "https://github.com/GaiusCassiusL/Starsector_Expanded-UI/releases/download/v1.0.2/ExpandedUI-1.0.2.zip",
+  "directDownloadURL": "https://github.com/GaiusCassiusL/Starsector_Expanded-UI/releases/download/v1.0.3/ExpandedUI-1.0.3.zip",
   "changelogURL": "https://raw.githubusercontent.com/GaiusCassiusL/Starsector_Expanded-UI/main/CHANGELOG.md"
 }

@@ -1,4 +1,4 @@
-# Expanded UI 1.0.2
+# Expanded UI 1.0.3
 
 Standalone utility mod for Starsector 0.98.5a-RC10 only. Only Command and Intel expand by default. You can opt into larger Planets, Cargo, planet and station trading, Refit and Doctrine views. Text, art and input remain under game control. Fleet height follows the screen and its hardcoded five-column limit remains. Character stays at its fixed dimensions.
 
@@ -8,7 +8,7 @@ Standalone utility mod for Starsector 0.98.5a-RC10 only. Only Command and Intel 
 
 ## Install
 
-Exit the game. Extract ExpandedUI-1.0.2.zip into mods so the path ends in mods/ExpandedUI/mod_info.json. Enable Expanded UI in the launcher and restart. No libraries are required. Disable and restart to remove it. It adds no saved data. Keep a backup while testing.
+Exit the game. Extract ExpandedUI-1.0.3.zip into mods so the path ends in mods/ExpandedUI/mod_info.json. Enable Expanded UI in the launcher and restart. No libraries are required. Disable and restart to remove it. It adds no saved data. Keep a backup while testing.
 
 ## TriOS updates
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+* Add an Expanded UI icon for the TriOS mod list.
+
 ## 1.0.2
 
 * Expand only Intel and Command by default. Separate Cargo from trading and Command from Intel.
