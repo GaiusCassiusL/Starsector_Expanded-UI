@@ -26,6 +26,7 @@ $files=@(
     'ExpandedUI/ExpandedUI.version'
     'ExpandedUI/data/config/version/version_files.csv'
     'ExpandedUI/mod_info.json'
+    'ExpandedUI/icon.png'
     'ExpandedUI/data/config/expanded_ui.json'
     'ExpandedUI/data/config/LunaSettings.csv'
     'ExpandedUI/jars/ExpandedUI.jar'
